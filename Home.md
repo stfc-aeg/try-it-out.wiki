@@ -6,3 +6,4 @@ Add things you wanna learn about here, or stick your name next to a thing you wa
 Maybe possible options:
 * Rust
 * Microelectronics (arduino and whatnot)
+* React
