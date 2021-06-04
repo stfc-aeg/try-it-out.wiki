@@ -3,6 +3,7 @@ People wanna Learn about Rust? Here's what we know!
 ### Resources:
 
 * [The Rust Programming Language](https://doc.rust-lang.org/book/) - definitive language tutorial
+* [Things you can't do in rust](https://blog.logrocket.com/what-you-cant-do-in-rust-and-what-to-do-instead/) - interesting blog post :wink:
 
 ### Tools:
 
