@@ -73,10 +73,19 @@ To add the toolchain to the path, run (using the entered toolchain prefix):
 $ export PATH="<prefix>/bin:$PATH"
 ```
 
-TODO
+If you add this to a shell script `env_setup.sh`, it can be activated with `source ./env_setup.sh`.
+
+The toolchain will then perform like any other C/C++ gnu toolchain.
+
+See NeoRV32 specifics here below.
+
 
 ## NeoRV32
 GitHub Page: (https://github.com/stnolting/neorv32)
+
+Web Datasheet: (https://stnolting.github.io/neorv32/)
+
+User Guide: (https://stnolting.github.io/neorv32/ug/)
 
 NeoRV32 is a great fantastically well-documented example of a modular 32-bit RiscV processor.
 It is designed to be 'ready-to-go' as both a standalone MCU or as part of a larger SoC design.
@@ -93,6 +102,8 @@ For example, the [Upduino V3](https://github.com/tinyvision-ai-inc/UPduino-v3.0)
 Note the white optional modules.
 
 ### Licensing
+The NeoRV32 project is licensed with a BSD 3-clause license.
+This essentially means that as long as the copyright notice remains, the design can be used commercially or otherwise for any use (with no implied endorsement from the author).
 
 ### Setting up the RiscV Toolchain
 The documentation for NeoRV32 has a section on toolchain setup [here](https://stnolting.github.io/neorv32/ug/#_toolchain_setup).
@@ -112,6 +123,29 @@ The author provides a pre-compiled version of the toolchain linked on this page,
 	- Check you are not building the Linux toolchain if not desired, as this requires atomics (not necessarily needed for newlib)
 	
 The toolchain setup can be checked with `make check` in any of the examples in the neorv32 repo's `sw/example/` directory.
+
+### Software Project Setup
+#### Setting up a Software Project by Copying
+The easiest way to get a working project is by copying one of the examples in `sw/example/`.
+
+Then:
+1. Ensure that the toolchain is in the path
+2. Correct the `NEORV32_HOME ?= ` line to match the repo home.
+3. Add new source files to `APP_SRC`
+4. Add new include *folders* to `APP_INC`
+
+When trying this myself, I chose to copy the LED blink project.
+There area already printf statements in the project that can be used to construct programs fairly easily.
+
+The neorv32 functions start with `neorv32_`.
+The relevant source files and their contents are [listed here](https://stnolting.github.io/neorv32/#_core_libraries), but the full documentation is designed to be build using Doxygen.
+There is a live version built and hosted [here](https://stnolting.github.io/neorv32/sw/files.html).
+
+`make check` will check if the toolchain is correctly configured.
+`make exe` will build the executable (a .bin file).
+
+### Hardware Setup
+Follow the guide's [General Hardware Setup](https://stnolting.github.io/neorv32/ug/#_general_hardware_setup) section.
 
 ## Simulation
 Simulation: [riscv/riscv-isa-sim](https://github.com/riscv/riscv-isa-sim)
